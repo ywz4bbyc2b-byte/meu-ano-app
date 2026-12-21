@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meu ano em construção</title>
+<meta name="description" content="Planner pessoal de 2027 em dois semestres: metas, meses, conquistas e revisões.">
+<meta name="theme-color" content="#6c4f9e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Meu ano">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5fc,#16121f);--ink:light-dark(#2a2340,#ece8f6);--mut:light-dark(#6b6385,#ada6c4);--card:light-dark(#ffffff,#211b2e);--line:light-dark(#e6e0f3,#352c48);--soft:light-dark(#efeaf9,#2a2239);--moss:#6c4f9e;--leaf:light-dark(#1a9c8c,#6fe3d1);--acc:#b98ce6;--sun:#8ff0df}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{background:var(--moss);color:#f1f7f2;padding:calc(22px + env(safe-area-inset-top)) 0 0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+header h1{font-size:clamp(32px,6vw,52px)}
+header p{margin:6px 0 0;color:#e2d6f5;max-width:52ch}
+.ring{width:132px;height:132px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:400 30px/1 "Young Serif",serif}
+.ring b small{display:block;font:400 12px/1.3 Outfit,sans-serif;color:#e2d6f5;margin-top:4px}
+.sems{display:flex;gap:8px;margin:18px 0 0;flex-wrap:wrap}
+.sems button{border:1px solid #a58bd0;background:transparent;color:#f1ebfb;border-radius:999px;padding:9px 16px;min-height:44px}
+.sems button[aria-pressed=true]{background:var(--sun);color:#2a2340;border-color:var(--sun);font-weight:600}
+nav{display:flex;gap:4px;margin-top:18px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#ece3fa;text-decoration:none;padding:12px 14px;border-radius:12px 12px 0 0;white-space:nowrap;flex:none}
+nav a.on{background:var(--bg);color:var(--ink);font-weight:600}
+@media(max-width:560px){.ring{width:96px;height:96px}.ring b{font-size:22px}nav a{padding:12px 7px;font-size:15px}header p{font-size:15px}.sems button{padding:8px 12px;font-size:15px}}
+
+main{padding:22px 0 calc(60px + env(safe-area-inset-bottom))}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.card h2{font-size:24px;margin-bottom:10px}
+.card h3{font-size:19px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-bottom:16px}
+.kpi{background:var(--soft);border-radius:16px;padding:14px 16px}
+.kpi b{display:block;font:400 34px/1.1 "Young Serif",serif;color:var(--leaf)}
+.kpi span{color:var(--mut);font-size:14px}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.btn{border:0;background:var(--leaf);color:light-dark(#fff,#0e1a14);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:500}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.acc{background:var(--acc);color:#241338}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.bar{height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--leaf);border-radius:99px;transition:width .4s}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.tag{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--mut)}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;background:var(--soft);border-radius:12px}
+.empty{padding:22px;text-align:center;color:var(--mut);border:1.5px dashed var(--line);border-radius:16px}
+label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+input,select,textarea{font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:84px;resize:vertical}
+.hidden{display:none!important}
+
+.goal{cursor:pointer;display:grid;gap:10px;text-align:left;width:100%;font:inherit;color:inherit}
+.goal:hover{border-color:var(--leaf)}
+.goal h3{font-size:20px}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mut);white-space:nowrap}
+.pill.andamento{background:light-dark(#e9dcfb,#3a2a58);color:light-dark(#55308f,#dcc8fa)}
+.pill.concluida{background:light-dark(#c9f3ec,#17413c);color:light-dark(#0e5c53,#9ff0e2)}
+.pill.pausada{background:light-dark(#ececf0,#33313d);color:light-dark(#55556a,#c4c2d2)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.filters button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:40px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:8px}
+.chart div{display:grid;grid-template-rows:1fr auto;height:100%;text-align:center;font-size:12px;color:var(--mut)}
+.chart span{align-self:end;background:var(--leaf);border-radius:6px 6px 2px 2px;min-height:3px;opacity:.35}
+.chart span.cur{opacity:1}.chart span.has{opacity:.8}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px}
+.cal .h{color:var(--mut);font-size:12px}
+.cal div{padding:6px 0;border-radius:8px;position:relative}
+.cal .t{background:var(--sun);color:#2a2340;font-weight:600}
+.cal .d::after{content:"";position:absolute;bottom:2px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--acc)}
+.nudge{border-left:4px solid var(--sun)}
+.win{border-left:4px solid var(--acc)}
+.q{display:grid;gap:12px}
+.ov{position:fixed;inset:0;background:rgb(25 15 40/.55);display:grid;place-items:center;padding:16px;z-index:50}
+.sheet{background:var(--card);border-radius:20px;max-width:640px;width:100%;max-height:90vh;max-height:90dvh;overflow:auto;padding:22px}
+.sheet h2{font-size:26px;margin-bottom:12px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.chk{display:flex;gap:10px;align-items:center;padding:8px 10px;background:var(--soft);border-radius:10px;color:var(--ink);font-size:16px}
+.chk input{width:22px;height:22px;min-height:0;flex:none;accent-color:var(--leaf)}
+.chk.done span{text-decoration:line-through;color:var(--mut)}
+.x{border:0;background:transparent;color:var(--mut);min-width:36px;min-height:36px;font-size:18px}
+.toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:14px;z-index:60;max-width:calc(100% - 32px);text-align:center}
+.install{border-left:4px solid var(--leaf)}
+.install ol{margin:8px 0 0;padding-left:20px}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div class="top">
+   <div>
+    <h1>Meu ano em construção</h1>
+    <p>2027 em dois ciclos: janeiro a junho, e um novo começo em julho. Metas que se ajustam com você.</p>
+    <div class="sems" id="sems">
+     <button data-s="1" aria-pressed="true">1º semestre · jan–jun</button>
+     <button data-s="2" aria-pressed="false">2º semestre · jul–dez</button>
+    </div>
+   </div>
+   <div class="ring" aria-label="Progresso do semestre">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="none" stroke="#8a6cbc" stroke-width="12"/><circle id="ringArc" cx="60" cy="60" r="50" fill="none" stroke="#8ff0df" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 400"/></svg>
+    <b><span><span id="ringPct">0%</span><small id="ringLbl">do semestre</small></span></b>
+   </div>
+  </div>
+  <nav class="scroll" id="nav">
+   <a href="#painel">Painel</a><a href="#metas">Metas</a><a href="#mes">Mês</a><a href="#conquistas">Conquistas</a><a href="#revisao">Revisão</a>
+  </nav>
+ </div>
+</header>
+<main class="wrap" id="app"><p class="mut">Carregando seu ano…</p></main>
+<div id="ov"></div>
+<div id="toast" class="toast hidden" role="status"></div>
+<input type="file" id="importFile" accept="application/json,.json" class="hidden">
+
+<script>
+{
+const CATS={estudos:['Estudos e carreira','#4f7cff'],financas:['Vida financeira','#2f9e6a'],saude:['Saúde e bem-estar','#e0607e'],casa:['Casa e organização','#c98a2b'],relacoes:['Relacionamentos e família','#d94f3d'],viagens:['Viagens e experiências','#2aa3b8'],pessoal:['Desenvolvimento pessoal','#8a63d2'],projetos:['Projetos e sonhos','#e08a2b']};
+const ST={nova:'Não iniciada',andamento:'Em andamento',concluida:'Concluída',pausada:'Pausada'};
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const MC=MES.map(m=>m.slice(0,3));
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const now=new Date();
+const todayStr=`${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+const curM=now.getFullYear()<2027?1:now.getFullYear()>2027?12:now.getMonth()+1;
+const mKey=m=>`2027-${pad(m)}`;
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const brl=v=>Number(v||0).toLocaleString('pt-BR',{maximumFractionDigits:2});
+const un=(g,v)=>{const u=(g.unit||'').trim();return /^(R\$|US\$|\$|€|£)/.test(u)?`${esc(u)} ${brl(v)}`:`${brl(v)}${u?' '+esc(u):''}`};
+const KEY='ano2027',KEY_BK='ano2027_backup';
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+
+const S={goals:{},months:{},wins:{},reviews:{}};
+const ui={sem:curM>6?2:1,fil:'todas',calM:curM,mes:curM,pending:false};
+let installEvt=null;
+
+/* ---------- armazenamento (neste aparelho) ---------- */
+function lsLoad(){try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)S[k]=d[k]||{}}catch(e){}}
+function lsSave(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Não consegui salvar. O armazenamento do celular pode estar cheio.')}}
+function save(c,id,o){S[c][id]=o;lsSave();render()}
+function del(c,id){delete S[c][id];lsSave();render()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.remove('hidden');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.add('hidden'),2800)}
+function lastBackup(){try{return +localStorage.getItem(KEY_BK)||0}catch(e){return 0}}
+function hasData(){return Object.keys(S.goals).length+Object.keys(S.wins).length+Object.keys(S.months).length+Object.keys(S.reviews).length>0}
+
+/* ---------- backup ---------- */
+async function exportar(){
+ const nome=`meu-ano-backup-${todayStr}.json`;
+ const blob=new Blob([JSON.stringify({app:'ano2027',versao:1,em:new Date().toISOString(),dados:S})],{type:'application/json'});
+ const ok=()=>{try{localStorage.setItem(KEY_BK,String(Date.now()))}catch(e){}render()};
+ try{const file=new File([blob],nome,{type:'application/json'});
+  if(navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'Backup do Meu ano'});ok();toast('Backup enviado. Guarde o arquivo num lugar seguro.');return}
+ }catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nome;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+ ok();toast('Backup baixado.');
+}
+let pendingImport=null;
+$('#importFile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const o=JSON.parse(await f.text());if(o?.app!=='ano2027'||typeof o.dados!=='object')throw 0;
+  pendingImport=o.dados;const n=Object.keys(o.dados.goals||{}).length,w=Object.keys(o.dados.wins||{}).length;
+  const quando=o.em?new Date(o.em).toLocaleDateString('pt-BR'):'data desconhecida';
+  sheet(`<h2>Restaurar backup?</h2><p>Backup de <b>${esc(quando)}</b> com ${n} meta${n==1?'':'s'} e ${w} conquista${w==1?'':'s'}.</p><p class="mut">Isso substitui tudo o que está salvo neste celular agora.</p><div class="row between"><button class="btn ghost" data-close>Cancelar</button><button class="btn acc" data-doimport>Restaurar</button></div>`);
+ }catch(err){toast('Esse arquivo não parece um backup do Meu ano.')}
+});
+
+/* ---------- cálculos ---------- */
+function sum(g){return (g.entries||[]).reduce((a,e)=>a+Number(e.v||0),0)}
+function prog(g){
+ if(g.status==='concluida')return 100;
+ if(g.kind==='valor')return g.target>0?Math.min(100,Math.round(sum(g)/g.target*100)):0;
+ const s=g.steps||[];return s.length?Math.round(s.filter(x=>x.done).length/s.length*100):0}
+function goalsOf(sem){return Object.values(S.goals).filter(g=>g.sem==sem||g.sem==0)}
+function semPct(sem){const a=goalsOf(sem).filter(g=>g.status!=='pausada');return a.length?Math.round(a.reduce((t,g)=>t+prog(g),0)/a.length):0}
+function autoStatus(g){const p=prog(g);if(g.status==='pausada')return g;if(p>=100)g.status='concluida';else if(p>0&&g.status==='nova')g.status='andamento';else if(p<100&&g.status==='concluida'&&g._auto)g.status='andamento';g._auto=p>=100;return g}
+function actsByMonth(){const a=Array(12).fill(0);for(const g of Object.values(S.goals)){for(const s of g.steps||[])if(s.done&&s.at?.startsWith('2027'))a[+s.at.slice(5,7)-1]++;for(const e of g.entries||[])if(e.m?.startsWith('2027'))a[+e.m.slice(5,7)-1]++}for(const w of Object.values(S.wins))if(w.date?.startsWith('2027'))a[+w.date.slice(5,7)-1]++;return a}
+
+/* ---------- views ---------- */
+function goalCard(g){const p=prog(g),c=CATS[g.cat]||CATS.pessoal;
+ const sub=g.kind==='valor'?`${un(g,sum(g))} de ${un(g,g.target)}`:`${(g.steps||[]).filter(s=>s.done).length} de ${(g.steps||[]).length} etapas`;
+ return `<button class="card goal" data-open="${esc(g.id)}"><div class="row between"><span class="tag"><i class="dot" style="background:${c[1]}"></i>${c[0]}${g.sem==0?' · ano todo':''}</span><span class="pill ${esc(g.status)}">${ST[g.status]||''}</span></div><h3>${esc(g.title)}</h3><div class="bar"><i style="width:${p}%"></i></div><div class="row between sm mut"><span>${sub}</span><span>${p}%${g.due?' · até '+fmtD(g.due):''}</span></div></button>`}
+function fmtD(d){if(!d)return'';const[y,m,dd]=d.split('-');return `${+dd} ${MC[+m-1]}`}
+
+function nudges(){const n=[],d=now.getDate(),mo=now.getMonth()+1,y=now.getFullYear(),ms=S.months[mKey(curM)]||{};
+ if(y<2027){n.push(['Janeiro está chegando. Que tal cadastrar as metas do 1º semestre com calma?','#metas'])}
+ else{
+  if(d<=10&&!(ms.prio||[]).length)n.push([`Comece ${MES[curM-1]}: escolha até três prioridades.`,'#mes']);
+  if(d>=24&&!ms.done)n.push([`Fim de ${MES[curM-1]} chegando: hora de uma avaliação curtinha.`,'#mes']);
+  if(mo===6&&d>=15)n.push(['Junho pede uma pausa: prepare a revisão do 1º semestre.','#revisao']);
+  if(mo===7&&!goalsOf(2).some(g=>g.sem==2))n.push(['Julho é um novo começo. Cadastre as metas do 2º semestre.','#metas']);
+  if(mo===12)n.push(['Dezembro: sua retrospectiva anual está esperando.','#revisao']);
+ }
+ if(hasData()&&Date.now()-lastBackup()>30*864e5)n.push(['Faz mais de um mês sem backup. Salve uma cópia dos seus dados (no fim do painel).','#painel']);
+ for(const g of goalsOf(ui.sem))if(g.status==='andamento'&&g.updated&&(Date.now()-g.updated)>30*864e5)n.push([`Faz um tempo que “${g.title}” não recebe atualização. Tudo bem — quando der, dê uma olhada.`,'#metas']);
+ return n.slice(0,4)}
+
+function installCard(){if(standalone)return'';
+ if(installEvt)return `<section class="card install"><h2>Instalar no celular</h2><p class="mut" style="margin-top:0">Ganhe um ícone na tela inicial e use mesmo sem internet.</p><button class="btn" data-install>Instalar app</button></section>`;
+ if(isIOS)return `<section class="card install"><h2>Instalar no iPhone</h2><ol><li>Abra este endereço no <b>Safari</b>.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta).</li><li>Escolha <b>Adicionar à Tela de Início</b>.</li></ol></section>`;
+ return `<section class="card install"><h2>Instalar no celular</h2><ol><li>Abra este endereço no <b>Chrome</b>.</li><li>Toque no menu <b>⋮</b>.</li><li>Escolha <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.</li></ol></section>`}
+
+function backupCard(){const lb=lastBackup();
+ return `<section class="card"><h2>Seus dados</h2><p class="mut" style="margin-top:0">Tudo fica salvo só neste aparelho. Faça um backup de vez em quando e guarde no Drive, no e-mail ou no WhatsApp. Se trocar de celular, é só restaurar.</p>
+ <p class="sm">${lb?`Último backup: ${new Date(lb).toLocaleDateString('pt-BR')}`:'Nenhum backup feito ainda.'}</p>
+ <div class="row"><button class="btn" data-export>Fazer backup</button><button class="btn ghost" data-import>Restaurar backup</button></div></section>`}
+
+function vPainel(){const gs=goalsOf(ui.sem),all=Object.values(S.goals).filter(g=>g.status!=='pausada');
+ const yr=all.length?Math.round(all.reduce((t,g)=>t+prog(g),0)/all.length):0;
+ const and=gs.filter(g=>g.status==='andamento'),fe=gs.filter(g=>g.status==='concluida').length;
+ const up=Object.values(S.goals).filter(g=>g.due&&g.status!=='concluida'&&g.status!=='pausada').sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
+ const acts=actsByMonth(),mx=Math.max(1,...acts);
+ const wins=Object.values(S.wins).sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);
+ const nd=nudges();
+ return `<div class="kpis"><div class="kpi"><b>${yr}%</b><span>do ano construído</span></div><div class="kpi"><b>${semPct(ui.sem)}%</b><span>do ${ui.sem}º semestre</span></div><div class="kpi"><b>${and.length}</b><span>metas em andamento</span></div><div class="kpi"><b>${fe}</b><span>concluídas no semestre</span></div><div class="kpi"><b>${Object.keys(S.wins).length}</b><span>conquistas no diário</span></div></div>
+ <div class="grid">
+ ${installCard()}
+ <section class="card"><h2>Em andamento</h2>${and.length?`<div class="q">${and.slice(0,4).map(goalCard).join('')}</div>`:`<div class="empty">Nenhuma meta em andamento ainda.<br><br><button class="btn" data-new>Criar primeira meta</button></div>`}</section>
+ <section class="card"><h2>Lembretes gentis</h2>${nd.length?`<ul class="list">${nd.map(x=>`<li class="nudge"><a href="${x[1]}" style="color:inherit">${esc(x[0])}</a></li>`).join('')}</ul>`:'<p class="mut">Tudo em dia por aqui. Respire. 🌱</p>'}
+  <h3 style="margin-top:18px">Próximos prazos</h3>${up.length?`<ul class="list" style="margin-top:8px">${up.map(g=>`<li><b style="min-width:52px">${fmtD(g.due)}</b><span>${esc(g.title)}</span></li>`).join('')}</ul>`:'<p class="mut sm">Sem prazos marcados.</p>'}</section>
+ <section class="card"><div class="row between"><h2>Calendário</h2><div class="row"><button class="x" data-cal="-1" aria-label="Mês anterior">‹</button><b>${MES[ui.calM-1]}</b><button class="x" data-cal="1" aria-label="Próximo mês">›</button></div></div>${calendar(ui.calM)}<p class="sm mut">Pontinhos marcam prazos de metas.</p></section>
+ <section class="card"><h2>Evolução mês a mês</h2><p class="sm mut" style="margin:0">Etapas concluídas, valores registrados e conquistas.</p>${acts.some(a=>a)?'':'<p class="sm mut">Conforme você marca etapas, registra valores e conquistas, as barrinhas crescem aqui.</p>'}<div class="chart">${acts.map((a,i)=>`<div><span class="${i+1===curM?'cur':a?'has':''}" style="height:${a/mx*100}%" title="${a} registros"></span>${MC[i][0].toUpperCase()}</div>`).join('')}</div></section>
+ <section class="card"><div class="row between"><h2>Diário de conquistas</h2><a href="#conquistas" class="sm" style="color:var(--leaf)">ver tudo</a></div>${wins.length?`<ul class="list">${wins.map(w=>`<li class="win"><span><b>${fmtD(w.date)}</b> · ${esc(w.text)}</span></li>`).join('')}</ul>`:'<p class="mut">Registre as coisas boas, mesmo as não planejadas.</p>'}<button class="btn ghost sm" style="margin-top:10px" data-win>+ Nova conquista</button></section>
+ ${backupCard()}
+ </div>`}
+
+function calendar(m){const first=new Date(2027,m-1,1).getDay(),days=new Date(2027,m,0).getDate();
+ const dues=new Set(Object.values(S.goals).filter(g=>g.due).map(g=>g.due));
+ let h=['D','S','T','Q','Q','S','S'].map(d=>`<div class="h">${d}</div>`).join('')+'<div></div>'.repeat(first);
+ for(let d=1;d<=days;d++){const k=`2027-${pad(m)}-${pad(d)}`;h+=`<div class="${k===todayStr?'t ':''}${dues.has(k)?'d':''}">${d}</div>`}
+ return `<div class="cal">${h}</div>`}
+
+function vMetas(){let gs=goalsOf(ui.sem);if(ui.fil!=='todas')gs=gs.filter(g=>g.status===ui.fil);
+ const by={};for(const g of gs)(by[g.cat]=by[g.cat]||[]).push(g);
+ return `<div class="row between" style="margin-bottom:14px"><h2 style="font-size:32px">Metas do ${ui.sem}º semestre</h2><button class="btn" data-new>+ Nova meta</button></div>
+ <div class="filters" id="fil">${['todas','nova','andamento','concluida','pausada'].map(f=>`<button data-f="${f}" aria-pressed="${ui.fil===f}">${f==='todas'?'Todas':ST[f]}</button>`).join('')}</div>
+ ${gs.length?Object.keys(CATS).filter(c=>by[c]).map(c=>`<h3 style="margin:18px 0 10px" class="row"><i class="dot" style="background:${CATS[c][1]}"></i>${CATS[c][0]}</h3><div class="grid">${by[c].map(goalCard).join('')}</div>`).join(''):`<div class="empty">Nenhuma meta aqui ainda.<br>Comece pequeno: uma meta por área já é um ótimo começo.<br><br><button class="btn" data-new>Criar meta</button> <button class="btn ghost" data-example>Ver um exemplo</button></div>`}`}
+
+function vMes(){const m=ui.mes,k=mKey(m),d=S.months[k]||{},prev=m>1?S.months[mKey(m-1)]||{}:{};
+ const sem=m>6?2:1,and=goalsOf(sem).filter(g=>g.status==='andamento'||g.status==='nova');
+ const pend=[];for(const g of and)for(const s of g.steps||[])if(!s.done)pend.push([g.title,s.t]);
+ const ok=(m===1||m===7);
+ return `<div class="row between" style="margin-bottom:14px"><div class="row"><button class="x" data-mes="-1" aria-label="Mês anterior">‹</button><h2 style="font-size:32px;text-transform:capitalize">${MES[m-1]} 2027</h2><button class="x" data-mes="1" aria-label="Próximo mês">›</button></div><span class="mut sm">${sem}º semestre</span></div>
+ <div class="grid">
+ <section class="card"><h2>Começo do mês</h2>
+  <label>Quais são minhas prioridades? <span class="sm">(uma por linha, até três é o ideal)</span><textarea id="m_prio" data-mk="${k}" data-f="prio">${esc((d.prio||[]).join('\n'))}</textarea></label>
+  <label style="margin-top:12px">O que preciso fazer neste mês?<textarea id="m_todo" data-mk="${k}" data-f="todo">${esc(d.todo||'')}</textarea></label>
+  ${prev.next&&!ok?`<p class="sm" style="margin-top:12px"><b>Você disse que a prioridade seria:</b> ${esc(prev.next)}</p>`:''}
+ </section>
+ <section class="card"><h2>Metas em andamento</h2>${and.length?`<div class="q">${and.map(goalCard).join('')}</div>`:'<p class="mut">Nenhuma meta ativa neste semestre.</p>'}
+  ${pend.length?`<h3 style="margin-top:16px">Etapas pendentes</h3><ul class="list" style="margin-top:8px">${pend.slice(0,8).map(p=>`<li><span><b>${esc(p[1])}</b><br><span class="sm mut">${esc(p[0])}</span></span></li>`).join('')}</ul>`:''}</section>
+ <section class="card"><h2>Fim do mês</h2><div class="q">
+  ${[['done','O que consegui realizar?'],['notdone','O que não consegui? (sem culpa)'],['improve','O que preciso melhorar?'],['next','Qual será minha prioridade no próximo mês?']].map(([f,q])=>`<label>${q}<textarea id="m_${f}" data-mk="${k}" data-f="${f}">${esc(d[f]||'')}</textarea></label>`).join('')}
+ </div><p class="sm mut">Salva sozinho enquanto você escreve.</p></section>
+ </div>`}
+
+function vConq(){const ws=Object.values(S.wins).sort((a,b)=>b.date.localeCompare(a.date));
+ return `<div class="row between" style="margin-bottom:14px"><h2 style="font-size:32px">Diário de conquistas</h2><button class="btn acc" data-win>+ Nova conquista</button></div>
+ <p class="mut" style="max-width:60ch;margin-top:0">Coisas boas que aconteceram — planejadas ou não. Releia nos dias difíceis.</p>
+ ${ws.length?`<ul class="list">${ws.map(w=>`<li class="win"><div style="flex:1"><b>${fmtD(w.date)}</b>${w.cat&&CATS[w.cat]?` <span class="tag"><i class="dot" style="background:${CATS[w.cat][1]}"></i>${CATS[w.cat][0]}</span>`:''}<br>${esc(w.text)}</div><button class="x" data-delwin="${esc(w.id)}" aria-label="Apagar">×</button></li>`).join('')}</ul>`:'<div class="empty">Seu diário está esperando a primeira conquista.</div>'}`}
+
+function vRev(){const s=ui.sem,r=S.reviews['s'+s]||{},gs=goalsOf(s),done=gs.filter(g=>g.status==='concluida'),open=gs.filter(g=>g.status!=='concluida');
+ const qs=s==1?[['planned','O que planejei?'],['achieved','O que realizei?'],['changed','O que mudou?'],['dropped','Quais metas deixaram de fazer sentido?'],['carry','O que quero levar para o segundo semestre?']]
+ :[['achieved','O que realizei no segundo semestre?'],['proud','Do que mais me orgulho em 2027?'],['learned','O que aprendi sobre mim?'],['letgo','O que deixo para trás?'],['next','O que quero para 2028?']];
+ return `<h2 style="font-size:32px;margin-bottom:6px">${s==1?'Meu primeiro semestre':'Segundo semestre e retrospectiva do ano'}</h2>
+ <p class="mut" style="margin-top:0">${s==1?'Para fazer no fim de junho. Julho é um novo começo, não só a continuação de janeiro.':'Para fazer em dezembro, olhando o ano inteiro.'}</p>
+ <div class="kpis"><div class="kpi"><b>${gs.length}</b><span>metas planejadas</span></div><div class="kpi"><b>${done.length}</b><span>concluídas</span></div><div class="kpi"><b>${semPct(s)}%</b><span>progresso médio</span></div><div class="kpi"><b>${Object.values(S.wins).filter(w=>{const m=+w.date.slice(5,7);return w.date.startsWith('2027')&&(s==1?m<=6:m>6)}).length}</b><span>conquistas registradas</span></div></div>
+ <div class="grid">
+ <section class="card"><h2>Reflexão</h2><div class="q">${qs.map(([f,q])=>`<label>${q}<textarea id="r_${f}" data-rk="s${s}" data-f="${f}">${esc(r[f]||'')}</textarea></label>`).join('')}</div></section>
+ <section class="card"><h2>${s==1?'Ficou para depois':'O que segue aberto'}</h2>${open.length?`<ul class="list">${open.map(g=>`<li><div style="flex:1"><b>${esc(g.title)}</b><br><span class="sm mut">${prog(g)}% · ${ST[g.status]}</span></div>${s==1&&g.sem==1?(Object.values(S.goals).some(x=>x.from===g.id)?'<span class="pill concluida">levada</span>':`<button class="btn ghost sm" data-carry="${esc(g.id)}">Levar para julho</button>`):''}</li>`).join('')}</ul>`:'<p class="mut">Tudo concluído. Que semestre! 🌻</p>'}
+ ${done.length?`<h3 style="margin-top:16px">Concluídas</h3><ul class="list" style="margin-top:8px">${done.map(g=>`<li>✓ ${esc(g.title)}</li>`).join('')}</ul>`:''}</section>
+ </div>`}
+
+/* ---------- render ---------- */
+const VIEWS={painel:vPainel,metas:vMetas,mes:vMes,conquistas:vConq,revisao:vRev};
+function view(){const h=location.hash.slice(1);return VIEWS[h]?h:'painel'}
+function render(force){
+ const a=document.activeElement;if(!force&&a&&a.closest&&a.closest('#app')&&/TEXTAREA|INPUT/.test(a.tagName)){ui.pending=true;}
+ else{ui.pending=false;$('#app').innerHTML=VIEWS[view()]()}
+ document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.getAttribute('href')==='#'+view()));
+ document.querySelectorAll('#sems button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==ui.sem));
+ const p=semPct(ui.sem);$('#ringArc').setAttribute('stroke-dasharray',`${p/100*314.16} 400`);$('#ringArc').style.opacity=p?1:0;$('#ringPct').textContent=p+'%';$('#ringLbl').textContent=`do ${ui.sem}º semestre`;
+}
+document.addEventListener('focusout',()=>setTimeout(()=>{if(ui.pending)render()},50));
+
+/* ---------- textos salvam na hora ---------- */
+document.addEventListener('input',e=>{const t=e.target;
+ if(t.dataset.mk){const k=t.dataset.mk,f=t.dataset.f;S.months[k]={...(S.months[k]||{}),[f]:f==='prio'?t.value.split('\n').map(s=>s.trim()).filter(Boolean):t.value};lsSave()}
+ if(t.dataset.rk){const k=t.dataset.rk,f=t.dataset.f;S.reviews[k]={...(S.reviews[k]||{}),[f]:t.value};lsSave()}
+});
+
+/* ---------- overlays ---------- */
+function close(){$('#ov').innerHTML='';pendingImport=null}
+function sheet(h){$('#ov').innerHTML=`<div class="ov" data-close><div class="sheet" role="dialog" aria-modal="true">${h}</div></div>`;const f=$('#ov input:not([type=checkbox]),#ov textarea,#ov select');f&&!matchMedia('(pointer:coarse)').matches&&f.focus()}
+
+function editGoal(g){const n=!g;g=g||{id:uid(),title:'',desc:'',cat:'pessoal',sem:ui.sem,due:'',status:'nova',kind:'etapas',steps:[],target:0,unit:'R$',entries:[]};
+ sheet(`<h2>${n?'Nova meta':'Editar meta'}</h2><form id="gf" class="q" data-id="${esc(g.id)}">
+ <label>Nome da meta<input id="g_title" required value="${esc(g.title)}" placeholder="Ex.: Guardar R$ 6.000"></label>
+ <label>Descrição<textarea id="g_desc" placeholder="Por que essa meta importa para você?">${esc(g.desc)}</textarea></label>
+ <div class="two"><label>Área da vida<select id="g_cat">${Object.entries(CATS).map(([k,v])=>`<option value="${k}"${g.cat===k?' selected':''}>${v[0]}</option>`).join('')}</select></label>
+ <label>Período<select id="g_sem"><option value="0"${g.sem==0?' selected':''}>Ano todo · jan–dez</option><option value="1"${g.sem==1?' selected':''}>1º · jan–jun</option><option value="2"${g.sem==2?' selected':''}>2º · jul–dez</option></select></label>
+ <label>Prazo (opcional)<input id="g_due" type="date" min="2027-01-01" max="2027-12-31" value="${esc(g.due)}"></label>
+ <label>Status<select id="g_status">${Object.entries(ST).map(([k,v])=>`<option value="${k}"${g.status===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
+ <label>Como medir o progresso?<select id="g_kind"><option value="etapas"${g.kind==='etapas'?' selected':''}>Por etapas (checklist)</option><option value="valor"${g.kind==='valor'?' selected':''}>Por valor (dinheiro, páginas, km…)</option></select></label>
+ <label id="w_steps" class="${g.kind==='valor'?'hidden':''}">Etapas necessárias <span class="sm">(uma por linha)</span><textarea id="g_steps">${esc((g.steps||[]).map(s=>s.t).join('\n'))}</textarea></label>
+ <div id="w_val" class="two ${g.kind==='valor'?'':'hidden'}"><label>Valor total<input id="g_target" type="number" min="0" step="any" inputmode="decimal" value="${g.target||''}"></label><label>Unidade<input id="g_unit" value="${esc(g.unit||'R$')}" placeholder="R$, livros, km"></label></div>
+ <div class="row between"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn">Salvar meta</button></div></form>`)}
+
+function readGoal(){const id=$('#gf').dataset.id,old=S.goals[id]||{entries:[],steps:[],created:Date.now()};
+ const lines=$('#g_steps').value.split('\n').map(s=>s.trim()).filter(Boolean);
+ const steps=lines.map(t=>{const o=(old.steps||[]).find(s=>s.t===t);return o?{...o}:{t,done:false}});
+ const g={...old,id,title:$('#g_title').value.trim(),desc:$('#g_desc').value.trim(),cat:$('#g_cat').value,sem:+$('#g_sem').value,due:$('#g_due').value,status:$('#g_status').value,kind:$('#g_kind').value,steps,target:+$('#g_target').value||0,unit:$('#g_unit').value.trim(),updated:Date.now()};
+ return autoStatus(g)}
+
+function openGoal(id){const g=S.goals[id];if(!g)return;const p=prog(g),c=CATS[g.cat]||CATS.pessoal;
+ const months=MES.map((m,i)=>[i+1,m]).filter(([i])=>g.sem==0||(g.sem==1?i<=6:i>6));
+ sheet(`<div class="row between"><span class="tag"><i class="dot" style="background:${c[1]}"></i>${c[0]} · ${g.sem==0?'ano todo':g.sem+'º semestre'}</span><button class="x" data-close aria-label="Fechar">×</button></div>
+ <h2 style="margin-top:8px">${esc(g.title)}</h2>${g.desc?`<p class="mut" style="margin-top:0">${esc(g.desc)}</p>`:''}
+ <div class="row between"><span class="pill ${esc(g.status)}">${ST[g.status]||''}</span><b style="font:400 28px 'Young Serif',serif;color:var(--leaf)">${p}%</b></div>
+ <div class="bar" style="margin:8px 0 16px"><i style="width:${p}%"></i></div>
+ ${g.due?`<p class="sm mut">Prazo: ${fmtD(g.due)}${g.due<todayStr&&g.status!=='concluida'?' — passou, e tudo bem. Quer reajustar?':''}</p>`:''}
+ ${g.kind==='valor'?`<h3>Registros</h3><ul class="list" style="margin:8px 0">${(g.entries||[]).map((e,i)=>`<li><span style="flex:1;text-transform:capitalize">${MES[+e.m.slice(5,7)-1]}</span><b>${un(g,e.v)}</b><button class="x" data-delent="${i}" aria-label="Apagar">×</button></li>`).join('')||'<li class="mut">Nenhum valor registrado ainda.</li>'}</ul>
+  <p class="sm"><b>${un(g,sum(g))}</b> de ${un(g,g.target)} · faltam ${un(g,Math.max(0,g.target-sum(g)))}</p>
+  <form id="ef" class="row"><select id="e_m" style="flex:1 1 140px">${months.map(([i,m])=>`<option value="${mKey(i)}"${i===curM?' selected':''}>${m}</option>`).join('')}</select><input id="e_v" type="number" step="any" inputmode="decimal" placeholder="Valor" required style="flex:1 1 110px"><button class="btn">Registrar</button></form>`
+ :`<h3>Etapas</h3><div class="q" style="margin:8px 0">${(g.steps||[]).map((s,i)=>`<label class="chk ${s.done?'done':''}"><input type="checkbox" data-step="${i}" ${s.done?'checked':''}><span>${esc(s.t)}</span></label>`).join('')||'<p class="mut">Sem etapas. Edite a meta para adicionar.</p>'}</div>`}
+ <div class="row" style="margin-top:18px"><button class="btn ghost sm" data-edit>Editar / reajustar</button>
+ ${g.status==='pausada'?'<button class="btn ghost sm" data-st="andamento">Retomar</button>':'<button class="btn ghost sm" data-st="pausada">Pausar</button>'}
+ ${g.status!=='concluida'?'<button class="btn sm" data-st="concluida">Marcar concluída</button>':''}
+ ${g.sem==1&&g.status!=='concluida'&&!Object.values(S.goals).some(x=>x.from===g.id)?`<button class="btn ghost sm" data-carry="${esc(g.id)}">Levar para julho</button>`:''}
+ <button class="btn ghost sm" data-delgoal style="margin-left:auto">Excluir</button></div><div id="confirm"></div>`);
+ $('#ov .sheet').dataset.gid=id}
+
+function carry(id){const g=S.goals[id];if(!g)return;const n={...g,id:uid(),sem:2,from:g.id,status:'nova',created:Date.now(),updated:Date.now(),due:''};
+ if(g.kind==='valor'){n.target=Math.max(0,g.target-sum(g));n.entries=[];n.desc=(g.desc?g.desc+' · ':'')+'Continuação do 1º semestre.'}else n.steps=(g.steps||[]).filter(s=>!s.done).map(s=>({t:s.t,done:false}));
+ save('goals',n.id,n);toast('Meta levada para o 2º semestre.')}
+
+function editWin(){sheet(`<h2>Nova conquista</h2><form id="wf" class="q"><label>O que aconteceu de bom?<textarea id="w_text" required placeholder="Ex.: Apresentei meu TCC!"></textarea></label><div class="two"><label>Data<input id="w_date" type="date" value="${todayStr}"></label><label>Área (opcional)<select id="w_cat"><option value="">—</option>${Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</select></label></div><div class="row between"><button type="button" class="btn ghost" data-close>Cancelar</button><button class="btn acc">Guardar</button></div></form>`)}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{const t=e.target.closest('button,[data-close],a');if(!t)return;const d=t.dataset,gid=$('#ov .sheet')?.dataset.gid,g=gid&&S.goals[gid];
+ if(t.matches('.ov')&&e.target!==t)return;
+ if('doimport' in d){const nd=pendingImport;if(nd){for(const k in S)S[k]=nd[k]&&typeof nd[k]==='object'?nd[k]:{};lsSave()}close();render(true);toast('Backup restaurado.');return}
+ if('close' in d&&(e.target===t||t.tagName==='BUTTON')){close();return}
+ if('export' in d){exportar();return}
+ if('import' in d){$('#importFile').click();return}
+ if('install' in d){if(installEvt){installEvt.prompt();const r=await installEvt.userChoice;installEvt=null;render();if(r.outcome==='accepted')toast('App instalado! 🌱')}return}
+ if(d.s){ui.sem=+d.s;render(true);return}
+ if(d.f&&t.closest('#fil')){ui.fil=d.f;render();return}
+ if('new' in d){editGoal();return}
+ if(d.open){openGoal(d.open);return}
+ if('win' in d){editWin();return}
+ if(d.cal){ui.calM=Math.min(12,Math.max(1,ui.calM+ +d.cal));render();return}
+ if(d.mes){ui.mes=Math.min(12,Math.max(1,ui.mes+ +d.mes));render(true);return}
+ if(d.delwin){del('wins',d.delwin);return}
+ if(d.carry){carry(d.carry);if(g)openGoal(gid);return}
+ if('example' in d){const id=uid();save('goals',id,autoStatus({id,title:'Guardar R$ 6.000',desc:'Exemplo: reserva para o primeiro semestre. Edite ou exclua à vontade.',cat:'financas',sem:1,due:'2027-06-30',status:'nova',kind:'valor',steps:[],target:6000,unit:'R$',entries:[{m:'2027-01',v:500}],created:Date.now(),updated:Date.now()}));return}
+ if(!g)return;
+ if('edit' in d){editGoal(g);return}
+ if(d.st){save('goals',gid,{...g,status:d.st,_auto:false,updated:Date.now()});openGoal(gid);toast(d.st==='pausada'?'Meta pausada. Pausar também é planejar.':d.st==='concluida'?'Parabéns! 🌱':'Meta retomada.');return}
+ if(d.delent!==undefined){const en=[...g.entries];en.splice(+d.delent,1);save('goals',gid,autoStatus({...g,entries:en,updated:Date.now()}));openGoal(gid);return}
+ if('delgoal' in d){$('#confirm').innerHTML=`<div class="row" style="margin-top:12px;padding:12px;background:var(--soft);border-radius:12px"><span style="flex:1">Excluir “${esc(g.title)}” de vez?</span><button class="btn ghost sm" data-nodel>Não</button><button class="btn acc sm" data-yesdel>Excluir</button></div>`;return}
+ if('nodel' in d){$('#confirm').innerHTML='';return}
+ if('yesdel' in d){del('goals',gid);close();toast('Meta excluída.');return}
+});
+document.addEventListener('change',e=>{const t=e.target;
+ if(t.id==='g_kind'){$('#w_steps').classList.toggle('hidden',t.value==='valor');$('#w_val').classList.toggle('hidden',t.value!=='valor')}
+ if(t.dataset.step!==undefined){const gid=$('#ov .sheet').dataset.gid,g=S.goals[gid],st=g.steps.map((s,i)=>i==t.dataset.step?{...s,done:t.checked,at:t.checked?todayStr:''}:s);save('goals',gid,autoStatus({...g,steps:st,updated:Date.now()}));openGoal(gid)}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+ if(f.id==='gf'){const g=readGoal();if(!g.title)return;save('goals',g.id,g);close();toast('Meta salva.')}
+ if(f.id==='ef'){const gid=$('#ov .sheet').dataset.gid,g=S.goals[gid],v=+$('#e_v').value;if(!v)return;save('goals',gid,autoStatus({...g,entries:[...(g.entries||[]),{m:$('#e_m').value,v}],updated:Date.now()}));openGoal(gid);toast('Valor registrado.')}
+ if(f.id==='wf'){const tx=$('#w_text').value.trim();if(!tx)return;const id=uid();save('wins',id,{id,text:tx,date:$('#w_date').value||todayStr,cat:$('#w_cat').value});close();toast('Conquista guardada. 🌻')}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+addEventListener('hashchange',()=>{scrollTo(0,0);render(true)});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;render()});
+addEventListener('appinstalled',()=>{installEvt=null;render()});
+addEventListener('storage',e=>{if(e.key===KEY){lsLoad();render()}});
+
+/* ---------- início ---------- */
+lsLoad();render();
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>
